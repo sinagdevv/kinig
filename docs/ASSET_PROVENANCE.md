@@ -4,15 +4,15 @@ Every visual and text asset shipped in Kinig, where it came from, and under what
 
 | Asset | Location | Origin | Licence / terms | Notes |
 |---|---|---|---|---|
-| Pictogram library (39 pictograms) | `src/components/Pictogram.tsx` | Original vector drawings made for Kinig in V2 (Dec 2026) using simple geometric primitives. | Project's own work (no licence file yet: see below) | Not traced or derived from ARASAAC, PCS, Widgit, SymbolStix or any other set. Before/after sheets: `evidence/v2/pictograms-v1.1.png`, `evidence/v2/pictograms-contact-sheet.png`, `…-mono.png`. Comprehension is **untested**. |
-| Body illustration (front/back silhouette, regions, contours) | `src/components/BodyView.tsx` | Original vector geometry made for Kinig in V2. | Project's own work | Neutral adult; no organs, no gendered detail, no faces. |
-| Bedside illustration | `src/components/LandingDemos.tsx` (`BedsideScene`) | Original vector drawing. | Project's own work | Fictional; respectful; no graphic medical imagery. |
-| Kinig symbol and wordmark | `src/components/Mark.tsx`, `Brand.tsx`, `public/icon.svg` | Original. | Project's own work | See [BRAND.md](BRAND.md). |
-| App icons, social image | `public/icon-*.png`, `public/og.png`, `public/shots/*.png` | Rendered from the original assets and app screenshots by Playwright. | Project's own work | |
+| Pictogram library (39 pictograms) | `src/components/Pictogram.tsx` | Original vector drawings made for Kinig in V2 (Dec 2026) using simple geometric primitives. | MIT (see [LICENSE](../LICENSE)) | Not traced or derived from ARASAAC, PCS, Widgit, SymbolStix or any other set. Before/after sheets: `evidence/v2/pictograms-v1.1.png`, `evidence/v2/pictograms-contact-sheet.png`, `…-mono.png`. Comprehension is **untested**. |
+| Body illustration (front/back silhouette, regions, contours) | `src/components/BodyView.tsx` | Original vector geometry made for Kinig in V2. | MIT | Neutral adult; no organs, no gendered detail, no faces. |
+| Bedside illustration | `src/components/LandingDemos.tsx` (`BedsideScene`) | Original vector drawing. | MIT | Fictional; respectful; no graphic medical imagery. |
+| Kinig symbol and wordmark | `src/components/Mark.tsx`, `Brand.tsx`, `public/icon.svg` | Original. | MIT for the files; no trademark rights in the Kinig name or logo | See [BRAND.md](BRAND.md). |
+| App icons, social image | `public/icon-*.png`, `public/og.png`, `public/shots/*.png` | Rendered from the original assets and app screenshots by Playwright. | MIT | |
 | UI icons | `lucide-react` | Lucide icon set. | ISC licence | Used for interface controls (speak, close, undo…), not as communication symbols where a Kinig pictogram exists. |
-| Fonts | Atkinson Hyperlegible Next; Newsreader | Google Fonts via `next/font` (self-hosted at build time). | SIL Open Font License 1.1 | No font requests at runtime. |
-| Patient phrases (EN/FIL) | `src/lib/content.ts` | Written for Kinig. | Project's own work | **Filipino not yet reviewed by native speakers or clinicians.** |
-| Research summaries | `src/lib/research.ts`, `docs/RESEARCH.md` | Written for Kinig from the cited sources. | Project's own work. Cited works keep their own copyright. | No figures or text copied from sources beyond short quotes. |
+| Fonts | Atkinson Hyperlegible Next; Newsreader | Google Fonts via `next/font` (self-hosted at build time). | SIL Open Font License 1.1 (OFL.txt confirmed in the google/fonts repository for both, 2026-12-27). Not relicensed; OFL terms continue to apply to the font files. | No font requests at runtime. |
+| Patient phrases (EN/FIL) | `src/lib/content.ts` | Written for Kinig. | MIT | **Filipino not yet reviewed by native speakers or clinicians.** |
+| Research summaries | `src/lib/research.ts`, `docs/RESEARCH.md` | Written for Kinig from the cited sources. | MIT for our text. Cited works keep their own copyright. | No figures or text copied from sources beyond short quotes. |
 
 ## Audio (V2.1)
 
@@ -30,5 +30,7 @@ Every visual and text asset shipped in Kinig, where it came from, and under what
 
 ## Open items
 
-- The repository has **no LICENSE file**. The owner must choose a licence before any public release. Until then, nothing here grants others rights to reuse Kinig's assets.
+- **Licence (2026-12-28):** Kinig's original source code, documentation, pictograms, illustrations and screenshots are released under the [MIT License](../LICENSE), Copyright (c) 2026 John Ray P. Cacananta. This was required by the hackathon rules and authorised by the author.
+- **Brand:** the MIT License covers the logo and wordmark *files* as copyrighted works. It grants **no trademark rights** in the name "Kinig" or its logo.
+- **Third-party components keep their own licences** and are not relicensed. Runtime dependencies (audited from `node_modules`): MIT (Next.js, React and others), ISC (lucide-react, picocolors), Apache-2.0 (@swc/helpers, baseline-browser-mapping), BSD-3-Clause (source-map-js), CC-BY-4.0 (caniuse-lite, build-time browser data). Fonts: SIL OFL 1.1. None conflicts with publishing Kinig's code under MIT, and none is vendored into the repository.
 - Screenshots of competitor products taken during benchmarking were viewed locally and are **not** stored in this repository.

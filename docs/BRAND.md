@@ -49,3 +49,7 @@ The contrast figures are approximations from the token values. Automated axe sca
 ## Don'ts
 
 No medical crosses, no gradients, no sound waves, no stock photography of patients, no mascots, and no ochre or sage text on light backgrounds.
+
+## Licence
+
+The logo, wordmark and brand sheet files are part of this repository and are covered by its [MIT License](../LICENSE) as copyrighted works. The MIT License grants **no trademark rights** in the name "Kinig" or its logo. The README uses only the horizontal lockup (`docs/images/logo-light.png` / `logo-dark.png`, generated from `<Lockup />`); the full brand sheet stays on this page.
