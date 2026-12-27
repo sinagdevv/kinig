@@ -78,13 +78,48 @@ test.describe("Kinig Loop", () => {
     await expect(page.getByTestId("loop-state")).toHaveText("Checking understanding");
   });
 
-  test("a new message ends an open check instead of being merged", async ({ page }) => {
+  test("regression: during a check the ordinary board cannot replace the patient's message", async ({ page }) => {
     await openApp(page);
-    await page.locator(".quick-yes").click();
+    await page.getByRole("button", { name: "Thirst" }).click();
+    await page.getByRole("button", { name: "I am thirsty." }).click();
     await page.getByRole("button", { name: "Check understanding" }).click();
+    // Only one answer set: the board's Yes/No/Not sure/Wait are put aside while checking.
+    await expect(page.locator(".quick-yes:visible")).toHaveCount(0);
+    await expect(page.getByRole("tab", { name: "Body" })).toBeHidden();
+    await expect(page.locator(".loop .reply-yes")).toBeVisible();
+    await expect(page.locator(".loop-ask")).toBeFocused();
+    await expect(message(page)).toHaveText("I am thirsty.");
+    // Cancelling keeps the message and brings the board back, with focus on the main action.
+    await page.getByRole("button", { name: "Cancel check" }).click();
+    await expect(message(page)).toHaveText("I am thirsty.");
+    await expect(page.locator(".loop")).toHaveCount(0);
+    await expect(page.locator(".message-actions .btn-speak")).toBeFocused();
+    await expect(page.locator(".quick-yes")).toBeVisible();
+    // A new message chosen after the check is a fresh message.
     await page.locator(".quick-no").click();
     await expect(message(page)).toHaveText("No.");
-    await expect(page.locator(".loop")).toHaveCount(0);
+  });
+
+  test("regression: a Yes in the check confirms; it never replaces the message", async ({ page }) => {
+    await openApp(page);
+    await page.getByRole("button", { name: "Thirst" }).click();
+    await page.getByRole("button", { name: "I am thirsty." }).click();
+    await page.getByRole("button", { name: "Check understanding" }).click();
+    await page.locator(".loop .reply-yes").click();
+    await expect(message(page)).toHaveText("I am thirsty.");
+    await expect(page.getByTestId("loop-state")).toHaveText("Understanding confirmed by the patient");
+    await expect(page.locator(".loop")).toContainText("does not mean care was given, consent was given, or a clinical finding");
+  });
+
+  test("clarifying brings the board back with a clear banner", async ({ page }) => {
+    await openApp(page);
+    await page.locator(".quick-wait").click();
+    await page.getByRole("button", { name: "Check understanding" }).click();
+    await page.locator(".loop .reply-clarify").click();
+    await expect(page.locator(".clarify-banner")).toContainText("the original stays");
+    await page.locator(".quick-yes").click();
+    await expect(message(page)).toHaveText("Please wait. I am not finished.");
+    await expect(page.getByTestId("clarification")).toHaveText(/Yes\./);
   });
 });
 

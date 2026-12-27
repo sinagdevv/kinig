@@ -10,7 +10,7 @@
 A bedside communication app for hospital patients who are awake but cannot speak:<br>
 they express a need, and the caregiver can check that they understood it correctly, in Filipino and English.
 
-**Live demo** *(deployment pending)* · [Research](docs/RESEARCH.md) · [Documentation](docs/SUBMISSION.md)
+**[Live demo](https://kinig.vercel.app/)** · [Research](docs/RESEARCH.md) · [Documentation](docs/SUBMISSION.md)
 
 <br>
 
@@ -33,7 +33,7 @@ A breathing tube, a tracheostomy or recent surgery can leave a conscious adult u
 - **Confirm:** an optional check where the patient confirms or corrects what the caregiver understood.
 - **Adapt:** full board, Simple, Yes/No, large display or one-switch scanning, chosen with the patient.
 
-It opens in a browser with no account, works offline after the first visit, and keeps nothing about the patient after the session ends.
+It opens in a browser with no account, works offline after the first visit, and keeps nothing about the patient after the session ends. Kinig itself sends no patient text anywhere; the only exception is optional online voices, which are off by default and send the spoken text to the voice provider if a caregiver turns them on.
 
 ## Kinig Loop
 

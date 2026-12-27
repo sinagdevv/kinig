@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect } from "react";
 
 /**
  * Landing-page motion, all opt-in and compositor-friendly:
@@ -45,27 +45,4 @@ export function LandingMotion() {
     };
   }, []);
   return null;
-}
-
-/**
- * Mounts heavy demos at the first idle moment after load (so the work is done before the visitor scrolls),
- * or earlier if they approach the viewport.
- * The placeholder reserves the height, so nothing shifts when the demo arrives.
- */
-export function Deferred({ placeholder, children }: { placeholder: string; children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    if (show) return;
-    const el = ref.current;
-    const io = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && setShow(true), { rootMargin: "600px 0px" });
-    if (el) io.observe(el);
-    const hasIdle = "requestIdleCallback" in window;
-    const idle = hasIdle ? requestIdleCallback(() => setShow(true), { timeout: 1500 }) : window.setTimeout(() => setShow(true), 1200);
-    return () => {
-      io.disconnect();
-      if (hasIdle) cancelIdleCallback(idle); else clearTimeout(idle);
-    };
-  }, [show]);
-  return <div ref={ref} className={show ? undefined : placeholder}>{show ? children : null}</div>;
 }

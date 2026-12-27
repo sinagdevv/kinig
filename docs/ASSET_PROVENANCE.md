@@ -6,7 +6,6 @@ Every visual and text asset shipped in Kinig, where it came from, and under what
 |---|---|---|---|---|
 | Pictogram library (39 pictograms) | `src/components/Pictogram.tsx` | Original vector drawings made for Kinig in V2 (Dec 2026) using simple geometric primitives. | MIT (see [LICENSE](../LICENSE)) | Not traced or derived from ARASAAC, PCS, Widgit, SymbolStix or any other set. Before/after sheets: `evidence/v2/pictograms-v1.1.png`, `evidence/v2/pictograms-contact-sheet.png`, `…-mono.png`. Comprehension is **untested**. |
 | Body illustration (front/back silhouette, regions, contours) | `src/components/BodyView.tsx` | Original vector geometry made for Kinig in V2. | MIT | Neutral adult; no organs, no gendered detail, no faces. |
-| Bedside illustration | `src/components/LandingDemos.tsx` (`BedsideScene`) | Original vector drawing. | MIT | Fictional; respectful; no graphic medical imagery. |
 | Kinig symbol and wordmark | `src/components/Mark.tsx`, `Brand.tsx`, `public/icon.svg` | Original. | MIT for the files; no trademark rights in the Kinig name or logo | See [BRAND.md](BRAND.md). |
 | App icons, social image | `public/icon-*.png`, `public/og.png`, `public/shots/*.png` | Rendered from the original assets and app screenshots by Playwright. | MIT | |
 | UI icons | `lucide-react` | Lucide icon set. | ISC licence | Used for interface controls (speak, close, undo…), not as communication symbols where a Kinig pictogram exists. |

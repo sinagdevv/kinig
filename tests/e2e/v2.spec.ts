@@ -124,8 +124,11 @@ test.describe("body map", () => {
     await expect(page.getByTestId("body-preview")).toHaveText("This area: left shoulder.");
     await page.locator(".bodyview").getByRole("button", { name: "Pain", exact: true }).click();
     await expect(page.getByTestId("body-preview")).toHaveText("I feel pain in my left shoulder.");
+    await expect(page.getByTestId("body-state")).toHaveText(/Draft, not shown yet/i);
     await page.getByRole("button", { name: "Show my message" }).click();
     await expect(message(page)).toHaveText("I feel pain in my left shoulder.");
+    // Regression: the panel must not keep saying "Draft" once the message is on screen.
+    await expect(page.getByTestId("body-state")).toHaveText(/Shown above/i);
     await expect(page.getByTestId("bridge")).toHaveText("Masakit ang kaliwang balikat ko.");
 
     await page.locator(".bodyview").getByRole("button", { name: "Pain", exact: true }).click();
@@ -185,8 +188,9 @@ test.describe("boards", () => {
 
   test("message actions only appear when there is a message; Speak leads", async ({ page }) => {
     await openApp(page);
-    await expect(page.locator(".message-actions")).toHaveCount(0);
+    await expect(page.locator(".message-actions button")).toHaveCount(0);
     await page.locator(".quick-yes").click();
+    await expect(page.locator(".btn-speak")).toContainText("Speak");
     const speak = (await page.locator(".btn-speak").boundingBox())!;
     const show = (await page.getByRole("button", { name: "Show large" }).boundingBox())!;
     expect(speak.height).toBeGreaterThan(show.height);
@@ -262,7 +266,8 @@ test.describe("speech privacy", () => {
     await openApp(page);
     await page.locator(".quick-yes").click();
     await page.locator(".btn-speak").click();
-    await expect(page.locator(".speech-status")).toContainText("Only an online voice is available");
+    await expect(page.getByTestId("voice-note")).toContainText("Only an online voice is available");
+    await expect(page.locator(".btn-speak")).toContainText("Show large");
     expect(await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)).toEqual([]);
   });
 });
@@ -289,5 +294,39 @@ test.describe("print", () => {
     await expect(page.locator(".pb-tools")).toBeHidden();
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over).toBeLessThanOrEqual(0);
+  });
+});
+
+test.describe("v2.2 patient/caregiver separation", () => {
+  test("caregiver panel: aligned rows, quick settings that work, and focus returns", async ({ page }) => {
+    await openApp(page);
+    const opener = page.getByRole("button", { name: "Caregiver" });
+    await opener.click();
+    const rows = page.locator(".care-row");
+    await expect(rows).toHaveCount(4);
+    const xs = await rows.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
+    expect(new Set(xs).size).toBe(1);
+    await page.getByLabel("High contrast").check();
+    await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
+    await page.getByRole("button", { name: /Text size: Largest/ }).click();
+    await page.keyboard.press("Escape");
+    await expect(opener).toBeFocused();
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over).toBeLessThanOrEqual(0);
+  });
+
+  test("Yes/No mode is only four answers: no tabs", async ({ page }) => {
+    await openApp(page, { mode: "yesno" });
+    await expect(page.locator(".tile-yesno")).toHaveCount(4);
+    await expect(page.locator(".tabs")).toBeHidden();
+  });
+
+  test("body map fits a landscape tablet without scrolling", async ({ page }) => {
+    test.skip(test.info().project.name !== "desktop", "sets its own viewport");
+    await page.setViewportSize({ width: 1180, height: 820 });
+    await openApp(page);
+    await page.getByRole("tab", { name: "Body" }).click();
+    const fig = (await page.getByTestId("figure").boundingBox())!;
+    expect(fig.y + fig.height).toBeLessThanOrEqual(820);
   });
 });

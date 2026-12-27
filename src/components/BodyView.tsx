@@ -102,7 +102,7 @@ const VIEWBOX: Record<Zoom, string> = { whole: "0 0 200 430", upper: "0 0 200 28
 // ---------- Component ----------
 
 export function BodyView() {
-  const { lang, t, say } = useKinig();
+  const { lang, t, say, message } = useKinig();
   const [view, setView] = useState<View>("front");
   const [zoom, setZoom] = useState<Zoom>("whole");
   const [mode, setMode] = useState<"picture" | "list">("picture");
@@ -114,7 +114,10 @@ export function BodyView() {
 
   const toggle = (id: string) => setRegions((rs) => (rs.includes(id) ? rs.filter((x) => x !== id) : [...rs, id]));
   const sel = { regions, sensation, intensity };
-  const preview = bodyMessage(sel)[lang];
+  const composed = bodyMessage(sel);
+  const preview = composed[lang];
+  // "Shown above" once this exact message is the one on screen; "Draft" while it differs.
+  const shown = !!preview && !!message && typeof message.text !== "string" && message.text.en === composed.en && message.text.fil === composed.fil;
   const summary = bodySummary(sel)[lang];
   const parts = regionsInView(view);
   const reset = () => { setRegions([]); setSensation(undefined); setIntensity(undefined); setShowNumber(false); };
@@ -169,21 +172,20 @@ export function BodyView() {
                 <button aria-pressed={view === "front"} data-scan onClick={() => setView("front")}>{t("front")}</button>
                 <button aria-pressed={view === "back"} data-scan onClick={() => setView("back")}>{t("back")}</button>
               </div>
-              <div className="segmented" role="group" aria-label={t("zoom")}>
-                <button aria-pressed={zoom === "whole"} data-scan onClick={() => setZoom("whole")}>{t("zoomWhole")}</button>
-                <button aria-pressed={zoom === "upper"} data-scan onClick={() => setZoom("upper")}>{t("zoomUpper")}</button>
-                <button aria-pressed={zoom === "lower"} data-scan onClick={() => setZoom("lower")}>{t("zoomLower")}</button>
-              </div>
             </>
           )}
         </div>
 
         {mode === "picture" ? (
           <figure className="figure" data-view={view} data-zoom={zoom}>
-            <div className="figure-sides" aria-hidden="true">
-              <span>← {leftLabel}</span>
-              <span className="figure-view">{view === "front" ? t("frontView") : t("backView")}</span>
-              <span>{rightLabel} →</span>
+            <div className="figure-head">
+              <span className="figure-side" aria-hidden="true">← {leftLabel}</span>
+              <div className="segmented segmented-sm" role="group" aria-label={`${t("zoom")}: ${view === "front" ? t("frontView") : t("backView")}`}>
+                <button aria-pressed={zoom === "whole"} data-scan onClick={() => setZoom("whole")}>{t("zoomWhole")}</button>
+                <button aria-pressed={zoom === "upper"} data-scan onClick={() => setZoom("upper")}>{t("zoomUpper")}</button>
+                <button aria-pressed={zoom === "lower"} data-scan onClick={() => setZoom("lower")}>{t("zoomLower")}</button>
+              </div>
+              <span className="figure-side" aria-hidden="true">{rightLabel} →</span>
             </div>
             <svg viewBox={VIEWBOX[zoom]} role="group" aria-label={`${t("body")}: ${view === "front" ? t("frontView") : t("backView")}`} data-testid="figure">
               <defs>
@@ -251,7 +253,7 @@ export function BodyView() {
 
         <section className="summary" aria-labelledby={`${uid}-sum`}>
           <h3 id={`${uid}-sum`} className="step"><span className="step-n">3</span> {t("showMyMessage")}</h3>
-          <p className="eyebrow draft-label">{t("draft")}</p>
+          <p className={`eyebrow draft-label${shown ? " is-shown" : ""}`} data-testid="body-state">{shown ? t("onScreen") : t("draft")}</p>
           <p className={`summary-preview${preview ? "" : " is-empty"}`} aria-live="polite" data-testid="body-preview">
             {preview || t("bodyEmpty")}
           </p>

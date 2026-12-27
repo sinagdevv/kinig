@@ -5,7 +5,7 @@ import { textOf, type Message } from "@/lib/compose";
 import type { Lang } from "@/lib/content";
 import * as L from "@/lib/loop";
 import { DEFAULT_PREFS, loadPrefs, savePrefs, type Prefs } from "@/lib/prefs";
-import { play, stopVoice, type VoiceStatus } from "@/lib/voice";
+import { availability, play, stopVoice, type VoiceStatus } from "@/lib/voice";
 import { tr, type UIKey } from "@/lib/ui";
 
 export type Tab = "communicate" | "body" | "conversation";
@@ -41,6 +41,8 @@ type Store = {
   loop: L.Loop | null;
   setLoop: (f: (l: L.Loop | null) => L.Loop | null) => void;
   speech: VoiceStatus;
+  /** "yes" = something can speak this language; otherwise why not; null = still detecting. */
+  speakState: (l: Lang) => "yes" | "no-voice" | "online-only" | "unsupported" | null;
   speakNow: (lang?: Lang) => void;
   stopSpeech: () => void;
   tab: Tab;
@@ -87,6 +89,7 @@ export function KinigProvider({ children, isolated = false, initialPrefs, initia
   const [tab, setTab] = useState<Tab>("communicate");
   const [passport, setPassport] = useState<Passport>(EMPTY_PASSPORT);
   const [session, setSession] = useState(0);
+  const [avail, setAvail] = useState<Partial<Record<Lang, Awaited<ReturnType<typeof availability>>>>>({});
 
   // Read stored preferences after hydration so server and client markup match.
   useEffect(() => {
@@ -110,6 +113,21 @@ export function KinigProvider({ children, isolated = false, initialPrefs, initia
     el.dataset.motion = prefs.reduceMotion ? "reduce" : "";
     el.dataset.large = prefs.large ? "on" : "";
   }, [isolated, lang, prefs.textScale, prefs.contrast, prefs.reduceMotion, prefs.large]);
+
+  // Detect speech availability up front so Speak is only offered when something can actually speak.
+  useEffect(() => {
+    let live = true;
+    const check = () => {
+      for (const l of ["en", "fil"] as Lang[]) availability(l, saved.onlineVoice).then((a) => live && setAvail((v) => ({ ...v, [l]: a })));
+    };
+    check();
+    const synth = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
+    try { synth?.addEventListener("voiceschanged", check); } catch {}
+    return () => {
+      live = false;
+      try { synth?.removeEventListener("voiceschanged", check); } catch {}
+    };
+  }, [saved.onlineVoice]);
 
   const setPref = useCallback(<K extends keyof Prefs>(k: K, v: Prefs[K]) => {
     setSaved((p) => {
@@ -187,6 +205,12 @@ export function KinigProvider({ children, isolated = false, initialPrefs, initia
     loop,
     setLoop,
     speech,
+    speakState: (l) => {
+      const a = avail[l];
+      if (!a) return null;
+      if ((prefs.recordings && a.recordings.ready > 0) || a.device === "local" || a.device === "online") return "yes";
+      return a.device === "online-only" ? "online-only" : a.device === "unsupported" ? "unsupported" : "no-voice";
+    },
     speakNow: (l = lang) => message && speakParts([message, ...(loop?.clarifications ?? [])], l),
     stopSpeech: () => { stopVoice(); setSpeech("idle"); },
     tab,

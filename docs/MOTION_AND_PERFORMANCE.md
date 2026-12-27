@@ -19,7 +19,7 @@ A trace of the phone profile showed the cost was **loading, not scrolling**: par
 
 ## What changed
 
-1. **Deferred heavy demos:** the body-map and mode demos are code-split (`next/dynamic`) and mount at the first idle moment after load, or when within 600 px of the viewport. They have **responsive reserved heights** measured at each width, so nothing shifts when they arrive.
+1. **Fewer demos (V2.2):** the landing page was cut to four sections; the body-map, modes and pictogram demos were removed and replaced with static screenshots, so there is no deferred mounting left. The earlier measurements below predate this change.
 2. **Light, isolated story pieces:** the hero, pictogram chapter and Loop walkthrough are small and render immediately.
 3. **Reveals on section headers only:** a single IntersectionObserver adds `.is-in` once; opacity and transform only, 0.6 s. The first version revealed **whole sections**, and an A/B test showed it caused the jank (phone profile 7.1% slow frames vs 1.0% with motion off), so it was narrowed to headers.
 4. **No global `scroll-behavior: smooth`:** smooth scrolling is applied only to in-page anchor clicks (`scrollIntoView`). Mouse-wheel and touch scrolling stay fully native. Removing the global rule reduced phone-profile jank in testing.

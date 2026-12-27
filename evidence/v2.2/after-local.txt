@@ -1,0 +1,13 @@
+status 200
+P0.1 during check: ordinary Yes visible = 0 | tabs visible = false | focus = loop-ask
+P0.1 clarify: message = I am thirsty. | added = ADDED Yes.
+P0.1 end: focus = Speak
+P0.2 before show = DRAFT, NOT SHOWN YET
+P0.2 after show = SHOWN ABOVE
+P1 caregiver close: focus = Caregiver
+P0.3 FIL primary = Ipakita nang malaki | note = Walang boses na Filipino sa device na ito. Gamitin ang Ipakita nang malaki.
+keyboard tab order: Patient’s message | EN | FIL | Caregiver | Communicate | Yes | No | Not sure | Wait | Phrases | Build | Type
+phone 150% + contrast overflow px = 0
+07-tablet-landscape-body figure bottom 807 / viewport 820
+08-tablet-portrait-body figure bottom 1168 / viewport 1180
+landing height px: 3376 | sections: 4

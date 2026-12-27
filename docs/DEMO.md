@@ -39,7 +39,7 @@ All scenarios are fictional. Every step below works in the current build. Nothin
 Be explicit with judges. **Kinig has no Filipino recordings yet (0 / 157).** On this laptop:
 - **Chrome:** no Filipino voice exists. Kinig shows "Walang boses…" and the large text carries the message.
 - **Edge:** Filipino exists only as an online voice. By default Kinig refuses it for privacy. To demonstrate speech, open **Tagapag-alaga → Mga setting ng accessibility → Boses**, show the availability panel ("0 / 157"; "Online na boses lang…"), tick **Payagan ang online na boses**, then tap **Bigkasin**. Say: "This sends the fixed phrase to Microsoft's online voice. That's why it's off by default."
-- The landing page now tells the story in 7 chapters. Scroll it slowly. The opening plays once per browser session (use a new window).
+- The landing page has four short sections: purpose, the Kinig Loop walkthrough, features and research. The opening plays once per browser session (use a new window).
 
 ## Optional scenarios (Settings → Demonstration)
 

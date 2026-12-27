@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Eraser, Eye, Maximize2, MessageCircleQuestion, RefreshCw, Square, Volume2, X } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { textOf, type Message } from "@/lib/compose";
 import type { Lang } from "@/lib/content";
 import * as L from "@/lib/loop";
@@ -14,7 +14,17 @@ const other = (l: Lang): Lang => (l === "en" ? "fil" : "en");
 
 /** The patient's current message. Stays until explicitly cleared. */
 export function MessagePanel({ loopEnabled = true }: { loopEnabled?: boolean }) {
-  const { message, loop, setLoop, t, lang, speech, speakNow, stopSpeech, clearMessage, prefs } = useKinig();
+  const { message, loop, setLoop, t, lang, speech, speakNow, stopSpeech, clearMessage, prefs, speakState } = useKinig();
+  const state = speakState(lang);
+  const can = state === null ? null : state === "yes";
+  const canOther = speakState(other(lang)) === "yes";
+  const actions = useRef<HTMLDivElement>(null);
+  const hadLoop = useRef(false);
+  // When a check closes, return keyboard focus to the main message action.
+  useEffect(() => {
+    if (hadLoop.current && !loop) actions.current?.querySelector<HTMLElement>("button")?.focus();
+    hadLoop.current = !!loop;
+  }, [loop]);
   const busy = speech === "loading" || speech === "speaking" || speech === "playing-recording";
   const [big, setBig] = useState(false);
   const id = useId();
@@ -54,7 +64,7 @@ export function MessagePanel({ loopEnabled = true }: { loopEnabled?: boolean }) 
             <span className="tag">{t("otherLang")}</span>
             {otherText && <span data-testid="bridge">{otherText}</span>}
             {typed && <span className="bridge-note">{t("noTranslation")}</span>}
-            {otherText && !typed && (
+            {otherText && !typed && canOther && (
               <button className="btn btn-quiet btn-sm" data-scan onClick={() => speakNow(other(lang))}>
                 <Volume2 aria-hidden /> {t("speakOther")}
               </button>
@@ -63,10 +73,19 @@ export function MessagePanel({ loopEnabled = true }: { loopEnabled?: boolean }) 
         )}
         {urgent && <p className="urgent-note">{t("urgentNote")}</p>}
         <p className={`speech-status is-${speech}`} role="status">{status}</p>
+        {text && can === false && !busy && (
+          <p className="speech-status is-no-voice" data-testid="voice-note">
+            {state === "online-only" ? t("onlineOnly") : state === "unsupported" ? t("unsupported") : lang === "fil" ? t("noVoiceFil") : t("noVoiceEn")}
+          </p>
+        )}
       </div>
-      {text && (
-        <div className="message-actions">
-          {busy ? (
+      <div className={`message-actions${text ? "" : " is-empty"}`} ref={actions} aria-hidden={!text}>
+        {text && (<>
+          {can !== true && !busy ? (
+            <button className="btn btn-primary btn-speak" data-scan onClick={() => setBig(true)}>
+              <Maximize2 aria-hidden /> {t("show")}
+            </button>
+          ) : busy ? (
             <button className="btn btn-primary btn-speak" data-scan onClick={stopSpeech}>
               <Square aria-hidden /> {t("stopSpeaking")}
             </button>
@@ -76,9 +95,11 @@ export function MessagePanel({ loopEnabled = true }: { loopEnabled?: boolean }) 
             </button>
           )}
           <div className="message-secondary">
-            <button className="btn btn-quiet" data-scan onClick={() => setBig(true)}>
-              <Maximize2 aria-hidden /> {t("show")}
-            </button>
+            {can === true && (
+              <button className="btn btn-quiet" data-scan onClick={() => setBig(true)}>
+                <Maximize2 aria-hidden /> {t("show")}
+              </button>
+            )}
             {loopEnabled && !loop && (
               <button className="btn btn-quiet" data-scan onClick={() => setLoop(() => L.startLoop())}>
                 <MessageCircleQuestion aria-hidden /> {t("checkUnderstanding")}
@@ -88,8 +109,8 @@ export function MessagePanel({ loopEnabled = true }: { loopEnabled?: boolean }) 
               <Eraser aria-hidden /> {t("clear")}
             </button>
           </div>
-        </div>
-      )}
+        </>)}
+      </div>
       {loop && message && <LoopPanel loop={loop} />}
       <ShowLarge open={big && !!text} onClose={() => setBig(false)} urgent={urgent} />
     </section>
@@ -110,6 +131,10 @@ function LoopPanel({ loop }: { loop: L.Loop }) {
   const { t, setLoop } = useKinig();
   const set = (f: (l: L.Loop) => L.Loop) => setLoop((l) => (l ? f(l) : l));
   const uid = useId();
+  const ask = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (loop.status === "checking") ask.current?.focus({ preventScroll: true });
+  }, [loop.status]);
   const stateKey: UIKey =
     loop.status === "confirmed" ? "stConfirmed"
     : loop.status === "clarify" ? "stClarify"
@@ -133,7 +158,7 @@ function LoopPanel({ loop }: { loop: L.Loop }) {
               onChange={(e) => set((l) => ({ ...l, understood: e.target.value }))} />
             <p className="hint">{t("loopCaregiver")}</p>
           </div>
-          <p className="loop-ask">{loop.understood?.trim() ? `“${loop.understood.trim()}” — ${t("loopAskShort")}` : t("loopAsk")}</p>
+          <p className="loop-ask" ref={ask} tabIndex={-1}>{loop.understood?.trim() ? `“${loop.understood.trim()}” — ${t("loopAskShort")}` : t("loopAsk")}</p>
           {loop.last === "repeat" && <p className="notice">{t("repeatHint")}</p>}
           <div className="loop-replies">
             {REPLIES.map((r) => (

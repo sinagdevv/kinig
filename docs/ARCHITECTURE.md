@@ -43,7 +43,7 @@ A static Next.js app. It has no backend, no database, no API routes and no third
 
 ## State and privacy
 
-- **Messages** (`Message = { text: {en, fil} | string, urgent? }`) are held in React state. They are never written to storage and never sent over the network.
+- **Messages** (`Message = { text: {en, fil} | string, urgent? }`) are held in React state. They are never written to storage. Kinig never sends them over the network itself; the one exception is an opt-in online voice (off by default), where the browser sends the text being spoken to that voice provider.
 - **Loop** (`{ status, acknowledged, clarifications[] }`) sits next to the message. While the status is `clarify`, a new choice is appended to `clarifications` instead of replacing the message. Any other new choice starts a fresh message and closes the Loop.
 - **Bilingual bridge:** curated messages carry both languages, so the panel renders the patient's language and the other one side by side with no translation step. Typed strings render once, with a "No verified translation" note.
 - **Passport** lives in provider state with the message. It is never persisted, and is reset by Clear session.
@@ -74,7 +74,7 @@ A static Next.js app. It has no backend, no database, no API routes and no third
 |---|---|
 | `src/app/page.tsx` | Landing page. An inline pre-paint script (`INTRO_GATE`) sets `html[data-intro="play"]` once per session unless reduced motion is on. `<html suppressHydrationWarning>` covers that attribute. |
 | `src/components/Intro.tsx` | Opening animation: pure CSS keyframes on SVG and type, a Skip button and Escape, ends after ~4.2 s. Rendered only by the landing page. |
-| `src/components/LandingDemos.tsx` | Hero, Loop walkthrough, body and mode demos. Each wraps `KinigProvider isolated`, which skips preference storage and `<html>` changes. |
+| `src/components/StoryDemos.tsx` | Landing hero message and the Kinig Loop walkthrough. Each wraps `KinigProvider isolated` (no storage, no page-wide changes). |
 | `src/app/research/page.tsx` + `src/lib/research.ts` | Research page rendered from one typed data module (31 references, 18-row matrix, thematic review). `docs/EVIDENCE_MATRIX.md` mirrors it. |
 | `src/components/Brand.tsx`, `src/app/brand` | Wordmark and lockup. Brand sheet, also the source of `public/og.png`. |
 | `src/components/BodyView.tsx` | The silhouette (illustration) is separate from the interaction regions, which are rects and polygons clipped to the silhouette (`clipPath`), so hit areas match the body. Ids are generated with `useId` so several figures can coexist. |

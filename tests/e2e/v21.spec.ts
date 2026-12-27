@@ -54,11 +54,13 @@ const FIL_LOCAL: V = { lang: "fil-PH", name: "Test Filipino (local)", localServi
 const FIL_ONLINE: V = { lang: "fil-PH", name: "Test Filipino (online)", localService: false };
 const EN_LOCAL: V = { lang: "en-US", name: "Test English", localService: true };
 
-async function openFil(page: Page, prefs: Record<string, unknown> = {}) {
+async function openFil(page: Page, prefs: Record<string, unknown> = {}, expectVoice = true) {
   await page.addInitScript((p) => localStorage.setItem("kinig:prefs:v1", JSON.stringify({ lang: "fil", ...p })), prefs);
   await page.goto("/app");
   await page.locator(".quick-yes").click();
   await expect(message(page)).toHaveText("Oo.");
+  // Speak is only offered once a usable voice or recording has been detected.
+  if (expectVoice) await expect(page.locator(".btn-speak")).toContainText("Bigkasin", { timeout: 5000 });
 }
 
 test.describe("device voices", () => {
@@ -74,9 +76,9 @@ test.describe("device voices", () => {
 
   test("voices in two batches: a later online Filipino voice is found, but only used if allowed", async ({ page }) => {
     await stubSpeech(page, [{ at: 50, voices: [EN_LOCAL] }, { at: 500, voices: [EN_LOCAL, FIL_ONLINE] }]);
-    await openFil(page);
-    await page.locator(".btn-speak").click();
-    await expect(page.locator(".speech-status")).toContainText("Online na boses lang");
+    await openFil(page, {}, false);
+    await expect(page.getByTestId("voice-note")).toContainText("Online na boses lang", { timeout: 5000 });
+    await expect(page.locator(".btn-speak")).toContainText("Ipakita nang malaki");
     expect((await speechLog(page)).spoken).toEqual([]);
   });
 
@@ -90,9 +92,11 @@ test.describe("device voices", () => {
 
   test("no Filipino voice at all: never reads Filipino with an English voice", async ({ page }) => {
     await stubSpeech(page, [{ at: 0, voices: [EN_LOCAL] }]);
-    await openFil(page);
+    await openFil(page, {}, false);
+    await expect(page.getByTestId("voice-note")).toContainText("Walang boses na Filipino", { timeout: 5000 });
+    await expect(page.locator(".btn-speak")).toContainText("Ipakita nang malaki");
     await page.locator(".btn-speak").click();
-    await expect(page.locator(".speech-status")).toContainText("Walang boses");
+    await expect(page.getByTestId("showlarge-text")).toHaveText("Oo.");
     expect((await speechLog(page)).spoken).toEqual([]);
   });
 });
@@ -192,13 +196,13 @@ test.describe("landing motion", () => {
     await expect.poll(() => page.evaluate(() => scrollY), { timeout: 3000 }).toBeGreaterThan(700);
   });
 
-  test("anchors scroll to the story; sections reveal; Open Kinig stays reachable", async ({ page }) => {
+  test("anchors scroll to the Loop; sections reveal; Open Kinig stays reachable", async ({ page }) => {
     await page.addInitScript(() => sessionStorage.setItem("kinig:intro", "1"));
     await page.goto("/");
     await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "How it works" }).click();
-    await expect(page).toHaveURL(/#story$/);
-    await expect(page.locator("#story .lp-head")).toHaveClass(/is-in/);
-    await expect(page.locator("#story")).toBeInViewport();
+    await expect(page).toHaveURL(/#loop$/);
+    await expect(page.locator("#loop .lp-head")).toHaveClass(/is-in/);
+    await expect(page.locator("#loop")).toBeInViewport();
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Open Kinig" })).toBeInViewport();
   });
 

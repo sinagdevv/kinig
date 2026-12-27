@@ -208,8 +208,9 @@ test.describe("speech", () => {
     await page.getByRole("button", { name: "Speak", exact: true }).click();
     await expect(page.locator(".speech-status")).toHaveText("Spoken aloud.");
     await page.getByRole("button", { name: "FIL", exact: true }).click();
-    await page.locator(".message-actions .btn-primary").click();
-    await expect(page.locator(".speech-status")).toContainText("Walang boses");
+    // No Filipino voice: Speak is not offered; the same position shows the text large instead.
+    await expect(page.locator(".btn-speak")).toContainText("Ipakita nang malaki");
+    await expect(page.getByTestId("voice-note")).toContainText("Walang boses na Filipino");
     const spoken = await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken);
     expect(spoken).toEqual(["Yes."]);
   });
@@ -218,8 +219,9 @@ test.describe("speech", () => {
     await page.addInitScript(() => { delete (window as { speechSynthesis?: unknown }).speechSynthesis; });
     await openApp(page);
     await page.locator(".quick-yes").click();
-    await page.getByRole("button", { name: "Speak", exact: true }).click();
-    await expect(page.locator(".speech-status")).toContainText(/Show the text instead/);
+    await expect(page.getByRole("button", { name: "Speak", exact: true })).toHaveCount(0);
+    await expect(page.locator(".btn-speak")).toContainText("Show large");
+    await expect(page.getByTestId("voice-note")).toContainText(/Show the text instead/);
   });
 });
 
@@ -315,14 +317,12 @@ test.describe("landing", () => {
     await expect(message(page)).toHaveText("Yes.");
   });
 
-  test("modes demo uses the real boards", async ({ page }) => {
+  test("landing is four short sections and states the online-voice exception", async ({ page }) => {
     await page.goto("/");
     await skipIntro(page);
-    const demo = page.locator(".modes-demo");
-    await demo.getByRole("button", { name: "Full board" }).click();
-    await demo.getByRole("button", { name: "Feelings" }).click();
-    await demo.getByRole("button", { name: "I feel scared." }).click();
-    await expect(demo.getByTestId("message")).toHaveText("I feel scared.");
+    await expect(page.locator("main > section")).toHaveCount(4);
+    await expect(page.locator(".lp-hero")).toContainText("online voices are off by default");
+    await expect(page.locator("body")).not.toContainText(/nothing .* leaves the device/i);
   });
 });
 

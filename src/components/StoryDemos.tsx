@@ -3,7 +3,6 @@
 import { RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { bodyMessage } from "@/lib/compose";
-import { CATEGORIES } from "@/lib/content";
 import { MessagePanel } from "./Message";
 import { QuickRow } from "./Communicate";
 import { Pictogram } from "./Pictogram";
@@ -24,29 +23,6 @@ export function HeroDemo() {
   );
 }
 
-
-/** Chapter 2: the patient picks a picture that means something. */
-export function PictoChapter() {
-  const [pick, setPick] = useState(CATEGORIES[1]);
-  const first = pick.phrases[0];
-  return (
-    <div className="picto-chapter">
-      <ul className="picto-row" aria-label="Topics on the board">
-        {CATEGORIES.map((c) => (
-          <li key={c.id}>
-            <button className="picto-pick" aria-pressed={pick.id === c.id} onClick={() => setPick(c)}>
-              <Pictogram name={c.id} size={64} />
-              <span>{c.label.en}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <p className="picto-result" aria-live="polite">
-        <span lang="fil">{first.text.fil}</span> <span className="picto-result-en">{first.text.en}</span>
-      </p>
-    </div>
-  );
-}
 
 // ---------- Kinig Loop walkthrough (scripted, fictional) ----------
 
@@ -108,45 +84,5 @@ export function LoopDemo() {
         <p className="hint">Fictional example. Kinig does not detect misunderstandings; the patient corrects them. Each step waits for a tap.</p>
       </div>
     </div>
-  );
-}
-
-/** Original bedside illustration: an awake patient, a caregiver, and a question with no answer yet. */
-export function BedsideScene() {
-  return (
-    <svg className="bedside" viewBox="0 0 520 300" role="img" aria-labelledby="bedside-t">
-      <title id="bedside-t">Illustration: an awake patient in a hospital bed looks at a caregiver who is asking a question. The patient cannot answer out loud.</title>
-      <g fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
-        {/* bed */}
-        <path d="M30 250h300M30 200v80M330 225v55" />
-        <path d="M30 200h80" />
-        <rect x="60" y="190" width="260" height="38" rx="16" fill="currentColor" fillOpacity="0.12" />
-        {/* patient: raised head of bed, blanket */}
-        <path d="M70 196 L110 150" strokeWidth="6" />
-        <circle cx="112" cy="128" r="24" fill="currentColor" fillOpacity="0.12" />
-        <path d="M128 160 C160 170 190 182 230 186 L320 190" />
-        <path d="M100 126 l6 0 M118 126 l6 0" strokeWidth="4" />
-        <path d="M104 140 h18" strokeWidth="4" />
-        {/* tube (shown simply, not graphically) */}
-        <path d="M113 141 C116 160 128 168 150 168" strokeWidth="3" strokeDasharray="1 7" />
-        {/* caregiver */}
-        <circle cx="430" cy="92" r="24" fill="currentColor" fillOpacity="0.12" />
-        <path d="M395 280 V160 C395 132 465 132 465 160 V280" fill="currentColor" fillOpacity="0.08" />
-        <path d="M418 140 l12 14 l12 -14" />
-        <path d="M398 175 C380 185 360 190 345 186" />
-      </g>
-      {/* question from caregiver */}
-      <g>
-        <path d="M300 30 h110 a14 14 0 0 1 14 14 v36 a14 14 0 0 1 -14 14 h-56 l-16 16 v-16 h-38 a14 14 0 0 1 -14 -14 v-36 a14 14 0 0 1 14 -14z" style={{ fill: "var(--paper)" }} stroke="currentColor" strokeWidth="4" />
-        <text x="355" y="72" textAnchor="middle" fontSize="28" fontWeight="700" fill="currentColor" style={{ fontFamily: "var(--sans)" }}>Okay ka?</text>
-      </g>
-      {/* patient's unspoken reply */}
-      <g>
-        <path d="M140 40 h80 a14 14 0 0 1 14 14 v30 a14 14 0 0 1 -14 14 h-50 l-14 16 v-16 h-16 a14 14 0 0 1 -14 -14 v-30 a14 14 0 0 1 14 -14z" style={{ fill: "var(--ochre-soft)", stroke: "var(--ochre-ink)" }} strokeWidth="4" strokeDasharray="8 8" />
-        <circle cx="160" cy="70" r="5" style={{ fill: "var(--ochre-ink)" }} />
-        <circle cx="180" cy="70" r="5" style={{ fill: "var(--ochre-ink)" }} />
-        <circle cx="200" cy="70" r="5" style={{ fill: "var(--ochre-ink)" }} />
-      </g>
-    </svg>
   );
 }

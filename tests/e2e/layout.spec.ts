@@ -61,6 +61,15 @@ test.describe("no horizontal overflow", () => {
     });
   }
 
+  test("Filipino at largest text with high contrast on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 915 });
+    await page.addInitScript(() => localStorage.setItem("kinig:prefs:v1", JSON.stringify({ textScale: 1.5, contrast: true, lang: "fil" })));
+    await page.goto("/app");
+    await page.locator(".quick-yes").click();
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over, `overflows by ${over}px`).toBeLessThanOrEqual(0);
+  });
+
   for (const [w, h, label] of [[1024, 768, "tablet landscape"], [1194, 834, "large tablet landscape"], [768, 1024, "tablet portrait"]] as const) {
     test(`${label} ${w}x${h}`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
@@ -68,6 +77,10 @@ test.describe("no horizontal overflow", () => {
       await page.goto("/app");
       await page.locator(".quick-yes").click();
       await page.getByRole("button", { name: "Tiyakin ang pagkaunawa" }).click();
+      const open = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(open, "open check overflows").toBeLessThanOrEqual(0);
+      // The board is set aside during a check; cancelling brings the tabs back.
+      await page.getByRole("button", { name: "Kanselahin ang pagtitiyak" }).click();
       for (const tab of ["Makipag-usap", "Katawan", "Usapan"]) {
         await page.getByRole("tab", { name: tab }).click();
         const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

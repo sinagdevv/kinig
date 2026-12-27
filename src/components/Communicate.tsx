@@ -142,9 +142,10 @@ function Token({ id, label, icon, pressed, onClick }: { id?: string; label: stri
 }
 
 export function SentenceBuilder() {
-  const { say, lang, t, setTab } = useKinig();
+  const { say, lang, t, setTab, message } = useKinig();
   const [b, setB] = useState<Builder>({});
   const built = composeBuilder(b);
+  const shownB = built.complete && !!message && typeof message.text !== "string" && message.text.en === built.text.en && message.text.fil === built.text.fil;
 
   const itemToken = (i: Item) => (
     <Token key={i.id} id={i.id} label={i.label[lang]} icon={ICONS[i.id]} pressed={b.item === i.id}
@@ -161,7 +162,7 @@ export function SentenceBuilder() {
   return (
     <div className="builder">
       <div className="builder-strip" aria-live="polite">
-        <p className="eyebrow draft-label">{t("draft")}</p>
+        <p className={`eyebrow draft-label${shownB ? " is-shown" : ""}`}>{shownB ? t("onScreen") : t("draft")}</p>
         <ol className="chips" aria-label={t("build")}>
           {chips.map((c, i) => <li key={i} className="chip">{c}</li>)}
         </ol>

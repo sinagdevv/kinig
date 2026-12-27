@@ -1,0 +1,12 @@
+## typecheck
+PASS
+## lint
+PASS
+## unit
+ Test Files  4 passed (4)
+      Tests  38 passed (38)
+   Start at  00:00:37
+   Duration  1.11s (import 51%, transform 27%, tests 15%, worker 7%)
+
+## build
+✓ Generating static pages using 10 workers (9/9) in 1199ms

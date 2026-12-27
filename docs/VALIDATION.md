@@ -11,6 +11,29 @@ No outcome below is a clinical or usability result.
 
 ## 1. Software verification
 
+### V2.2 run: UI/UX fixes (2026-12-28, Asia/Manila early morning)
+
+Raw output: `evidence/v2.2/test-results/`. Before/after screenshots: `evidence/v2.2/before/` (captured from https://kinig.vercel.app before the fixes) and `evidence/v2.2/after/` (local production build). Same environment, one Playwright worker.
+
+| Check | Result |
+|---|---|
+| TypeScript, lint, production build | Pass |
+| Unit tests | **38 / 38** |
+| Browser tests (desktop Chrome + Pixel 7 emulation) | **171 passed, 0 failed, 15 skipped** (viewport-specific tests skipped under the other project) |
+
+**Confirmed bugs fixed, each with a regression test:**
+- *Kinig Loop:* pressing the board's ordinary Yes during "Check understanding" replaced "I am thirsty." with "Yes." and closed the check. Now the board and tabs are set aside while the patient answers, so only the check's answers exist; **Cancel check** keeps the message; **Let me clarify** brings the board back and adds to the message without replacing it. Focus moves to the question when a check opens and back to the main message action when it closes.
+- *Body map:* the panel kept saying "Draft, not shown yet" after the message was shown. It now says "Shown above" when the on-screen message matches the selection (also in the sentence builder).
+- *Speech:* availability is detected per language before Speak is offered. With no usable voice the primary button becomes **Show large** and a note says there is no Filipino (or English) voice on this device. Recording counts are reported as they are (0 / 157).
+- *Privacy wording:* "Nothing a patient says leaves the device" replaced. The landing page, in-app privacy text and docs now say Kinig stores and sends nothing by default, and that optional online voices (off by default) send the spoken text to the voice provider.
+- *Layout:* 4–28 px horizontal overflow at 320–412 px with large text (quick row, long Filipino tile words) fixed; Filipino at 150 % text with high contrast on a phone added to the layout tests.
+
+**Automated keyboard and focus checks (not a manual pass):** Tab order from the top reaches message, language, Caregiver, tabs, Yes/No/Not sure/Wait, then the board; focus returns to the Caregiver button when its panel closes and to Speak/Show large when a check ends. No manual keyboard-only session, screen reader, Safari, real device or physical switch test was performed.
+
+**Body map fit (measured):** the whole figure is on screen without scrolling at 1180×820, 820×1180, Pixel 7 and 1440×900.
+
+Automated axe scans still pass; this does not establish WCAG conformance.
+
 ### V2.1 run (2026-12-27, Asia/Manila night)
 
 Raw output: `evidence/v2.1/test-results/`. Same environment as V2 (one Playwright worker, production build).

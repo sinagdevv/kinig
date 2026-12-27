@@ -5,13 +5,13 @@
 | **Project** | Kinig ("listen", from Filipino *makinig*) |
 | **Tagline** | Care begins with listening. |
 | **Repository** | https://github.com/sinagdevv/kinig (public, MIT License) |
-| **Live demo** | **Pending deployment.** No public URL exists yet. See the checklist. |
+| **Live demo** | https://kinig.vercel.app/ (opens straight to the landing page; **Open Kinig** goes to the board with no login) |
 | **Author** | John Ray P. Cacananta |
 | **Status** | Working prototype. Not clinically validated. Fictional data only. |
 
 ## Form description (≈ 100 words)
 
-> Kinig is a browser-based bedside communication app for hospital patients who are awake but cannot speak, for example after intubation or surgery. Patients express needs with picture phrases, a front-and-back body map in their own left and right, a sentence builder or an alphabet. Every built-in message appears in Filipino and English together. An optional "Kinig Loop" lets the caregiver check what they understood and lets the patient confirm or correct it. Kinig adapts to the patient (simple, yes/no, large display, one-switch scanning), works offline, needs no account and stores no patient data. It is an MIT-licensed prototype, not yet clinically tested.
+> Kinig is a browser-based bedside communication app for hospital patients who are awake but cannot speak, for example after intubation or surgery. Patients express needs with picture phrases, a front-and-back body map in their own left and right, a sentence builder or an alphabet. Every built-in message appears in Filipino and English together. An optional "Kinig Loop" lets the caregiver check what they understood and lets the patient confirm or correct it. Kinig adapts to the patient (simple, yes/no, large display, one-switch scanning), works offline, needs no account and stores no patient data (optional online voices, off by default, would send the spoken text to their provider). It is an MIT-licensed prototype, not yet clinically tested.
 
 ## Problem
 
@@ -22,7 +22,7 @@ A breathing tube, a tracheostomy or recent surgery can leave a conscious adult u
 | | Demonstrated in the prototype | Proposed (not built or not tested) |
 |---|---|---|
 | Express | Two-tap phrases, body map (front/back, patient's left/right), sentence builder, alphabet | — |
-| Understand | Curated Filipino–English phrase pairs shown together; device speech when an on-device voice exists | Bundled Filipino voice recordings (0/157 exist) |
+| Understand | Curated Filipino–English phrase pairs shown together; Speak is offered only when a voice is detected, otherwise "Show large" with a clear note | Bundled Filipino voice recordings (0/157 exist) |
 | Confirm | Optional Kinig Loop: the caregiver checks, the patient confirms or clarifies; the original is never rewritten | Measuring whether it reduces misunderstandings |
 | Adapt | Full / Simple / Yes-No, large display, one-switch scanning (Space/Enter), confirm-each-choice | Row-column scanning; physical switch testing |
 | Deploy | Browser, no account, no backend, offline after first visit, printable board, session-only data, Clear session | Supervised ward pilot |
@@ -81,7 +81,7 @@ The full list with verification levels is in [RESEARCH.md](RESEARCH.md). None of
 
 ## Three-minute live demo
 
-Use the live URL once deployed, or run `npm run build && npm run start` and open `http://localhost:3200`. All content is fictional.
+Use https://kinig.vercel.app/ (or run `npm run build && npm run start` locally). All content is fictional.
 
 | Time | Do | Say |
 |---|---|---|
@@ -105,7 +105,7 @@ If asked about speech: show **Mga setting → Boses** ("0 / 157" recordings; dev
 4. **"What if the patient answers 'yes' to everything?"** Then confirmation is unreliable. Kinig says confirmation is not a finding, and clinical judgement stays with staff.
 5. **"Is the Filipino correct?"** It's a first draft. It needs review by native speakers and Filipino nurses before any pilot.
 6. **"Can it speak Filipino?"** Only if the device has an on-device Filipino voice. On our laptop it doesn't. Online voices exist in Edge but are off by default because they send the text to the provider. The recording pipeline is built; the recordings are not.
-7. **"Privacy and the Data Privacy Act?"** Nothing about the patient is stored or sent; messages live in page memory and Clear session wipes them. We make no compliance claim; a hospital would need its DPO to review it.
+7. **"Privacy and the Data Privacy Act?"** Kinig stores nothing about the patient and sends nothing by default; messages live in page memory and Clear session wipes them. We make no compliance claim; a hospital would need its DPO to review it.
 8. **"What about an emergency?"** Kinig is not an alert system. Breathing-difficulty messages tell the user to press the nurse call.
 9. **"How would a hospital adopt it?"** One ward, shared tablets or staff phones, the URL, a 15-minute briefing, laminated boards as backup, ethics approval and privacy review. No integration is needed.
 10. **"How is it sustainable?"** Patient communication stays free. Hospitals might pay for custom phrase sets, staff training and support. That is a hypothesis we would test with nurse managers before building anything paid.
@@ -118,5 +118,5 @@ If asked about speech: show **Mga setting → Boses** ("0 / 157" recordings; dev
 - [x] Fictional or synthetic data only; no real patient information
 - [x] No secrets, credentials or `.env` files committed
 - [x] Limitations documented honestly (README, VALIDATION.md)
-- [ ] **Working public demo: not deployed yet.** It needs a deployment (for example, importing the repository on Vercel with default Next.js settings and no environment variables). Then add the URL to the README and this file.
+- [x] Working public demo: https://kinig.vercel.app/ (board opens with no login or onboarding)
 - [ ] Submit the form on the hackathon portal (manual; not done automatically)

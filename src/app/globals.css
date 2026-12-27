@@ -226,7 +226,7 @@ a { color: var(--forest); text-underline-offset: 0.18em; }
 
 /* ---------- Communicate ---------- */
 
-.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
 .quick-btn {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem;
   min-height: 5.5rem; padding: 0.5rem 0.25rem;
@@ -941,3 +941,76 @@ html[data-intro="settle"] .lp-nav .lockup, html[data-intro="settle"] .lp-hero-co
 .defer-modes { min-height: 37rem; }
 @media (max-width: 52rem) { .defer-body { min-height: 118rem; } .defer-modes { min-height: 48rem; } }
 @media (max-width: 24rem) { .defer-body { min-height: 135rem; } .defer-modes { min-height: 50rem; } }
+
+/* ---------- V2.2: interaction states, caregiver panel, fit ---------- */
+
+/* Kinig Loop: the board steps aside while the patient answers the check. */
+.loop-lock {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem;
+  margin: 1rem 0; padding: 1rem 1.25rem; border-radius: var(--radius); border: 2px dashed var(--sage);
+  background: var(--paper); font-size: 1.05rem;
+}
+.clarify-banner {
+  margin: 1rem 0 0; padding: 0.75rem 1rem; border-radius: var(--radius-sm);
+  background: var(--ochre-soft); color: var(--ochre-ink); font-weight: 700; border-left: 0;
+}
+.loop-ask:focus { outline: none; }
+.loop-ask:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+
+/* Draft vs shown: never only colour. */
+.draft-label.is-shown { color: var(--forest); }
+.draft-label.is-shown::before { content: "✓ "; }
+
+/* Reserve the message panel's height so the board does not jump when a message appears. */
+.message-actions.is-empty { visibility: hidden; min-height: 7.4rem; }
+@media (max-width: 64rem) { .message-actions.is-empty { display: none; } .message-body { min-height: 7.5rem; } }
+@media (max-width: 40rem) { .message-body { min-height: 6.5rem; } }
+
+/* Caregiver panel: full-width rows, aligned icons, title above description. */
+.care .care-for { font-size: 0.95rem; color: var(--muted); margin: -0.25rem 0 0.75rem; }
+.care-rows { list-style: none; margin: 0.75rem 0; padding: 0; display: grid; gap: 0.5rem; }
+.care-row {
+  width: 100%; display: grid; grid-template-columns: 2rem minmax(0, 1fr) 1.25rem; align-items: center; gap: 0.9rem;
+  min-height: 4.25rem; padding: 0.75rem 1rem; text-align: left;
+  border: 2px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink);
+}
+.care-row:hover { border-color: var(--forest); }
+.care-row > svg:first-child { width: 1.6rem; height: 1.6rem; color: var(--forest); justify-self: center; }
+.care-row-text { display: grid; gap: 0.15rem; }
+.care-row-title { font-weight: 700; font-size: 1.05rem; color: var(--forest); }
+.care-row-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.35; }
+.care-row-go { color: var(--muted); }
+.care-clear { grid-template-columns: 2rem minmax(0, 1fr); border-color: #d9b3a6; }
+.care-clear > svg:first-child, .care-clear .care-row-title { color: var(--clay-ink); }
+.care-quick { display: grid; gap: 0.4rem; padding: 0.75rem 1rem; border-radius: var(--radius); background: var(--sage-soft); }
+.care-quick h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.care-quick-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; font-weight: 700; cursor: pointer; }
+.care-quick-row .segmented > button { min-height: 2.75rem; min-width: 3.25rem; justify-content: center; }
+.switch { width: 1.8rem; height: 1.8rem; accent-color: var(--forest); flex: none; }
+
+/* Larger, clearer pictograms on the main board. */
+.tile .picto { width: 4.5rem; height: 4.5rem; }
+.quick-btn .picto { width: 2.75rem; height: 2.75rem; }
+.quick-btn { min-height: 6rem; font-size: 1.1rem; }
+
+/* Body map: fewer rows of controls, figure fits common tablet heights. */
+.bodyview-switches { gap: 0.4rem; }
+.bodyview-switches .segmented > button { min-height: 2.75rem; padding: 0.3rem 0.8rem; }
+.figure svg { max-height: max(18rem, calc(100dvh - 31rem)); }
+@media (min-width: 52rem) and (max-height: 60rem) { .bodyview .step { margin-top: 0.25rem; } }
+
+.lp-features { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+@media (max-width: 48rem) { .lp-features { grid-template-columns: minmax(0, 1fr); } }
+.lp-features img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: var(--radius); border: 1px solid var(--line); background: var(--paper); }
+.lp-features h3 { font-size: 1.25rem; margin: 0.9rem 0 0.3rem; color: var(--forest); }
+.lp-section .lp-final { padding: 2.5rem 0 0; border-top: 0; }
+
+.figure-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.25rem; }
+.figure-side { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.segmented-sm > button { min-height: 2.75rem; padding: 0.25rem 0.6rem; font-size: 0.9rem; }
+.bodyview .step { margin: 0.25rem 0 0.5rem; }
+.figure { padding: 0.5rem 0.75rem; }
+@media (max-width: 26rem) { .figure-head { flex-wrap: wrap; justify-content: center; } }
+.quick-btn, .tile, .tile-yesno { overflow-wrap: anywhere; hyphens: auto; min-width: 0; }
+@media (max-width: 26rem) { .quick-btn .picto { width: 2.25rem; height: 2.25rem; } .quick-btn { font-size: 1rem; } }
+.tabs[hidden] ~ #panel { margin-top: 1rem; }
