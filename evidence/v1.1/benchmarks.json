@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "date": "2026-12-27T11:29:26.606Z",
+    "base": "http://localhost:3200",
+    "viewport": "1024x768",
+    "browser": "Chromium (Playwright)",
+    "kind": "automated script, not human testing"
+  },
+  "results": [
+    {
+      "task": "1. Communicate thirst",
+      "ok": true,
+      "patientTaps": 2,
+      "caregiverTaps": 0,
+      "scriptMs": 182,
+      "note": "I am thirsty."
+    },
+    {
+      "task": "2. Discomfort in the left shoulder",
+      "ok": true,
+      "patientTaps": 4,
+      "caregiverTaps": 0,
+      "scriptMs": 323,
+      "note": "I feel discomfort in my left shoulder."
+    },
+    {
+      "task": "3. Request repositioning",
+      "ok": true,
+      "patientTaps": 2,
+      "caregiverTaps": 0,
+      "scriptMs": 193,
+      "note": "Please help me change position."
+    },
+    {
+      "task": "4. Confirm a caregiver question",
+      "ok": true,
+      "patientTaps": 2,
+      "caregiverTaps": 2,
+      "scriptMs": 360,
+      "note": "Are you comfortable?\nYes\nConfirmed by the patient · 7:29 PM"
+    },
+    {
+      "task": "5. Correct a misunderstood message",
+      "ok": true,
+      "patientTaps": 5,
+      "caregiverTaps": 1,
+      "scriptMs": 964,
+      "note": "I am thirsty. + ADDED My mouth is dry. → Understanding confirmed by the patient"
+    },
+    {
+      "task": "6. Change communication mode (to Yes/No)",
+      "ok": true,
+      "patientTaps": 1,
+      "caregiverTaps": 2,
+      "scriptMs": 325,
+      "note": "4 answer tiles"
+    },
+    {
+      "task": "7. Communicate bilingually",
+      "ok": true,
+      "patientTaps": 2,
+      "caregiverTaps": 1,
+      "scriptMs": 302,
+      "note": "May masakit sa akin. / I am in pain."
+    },
+    {
+      "task": "8. Use the board offline",
+      "ok": true,
+      "patientTaps": 2,
+      "caregiverTaps": 0,
+      "scriptMs": 200,
+      "note": "I am thirsty. (offline: true)"
+    },
+    {
+      "task": "9. Clear a shared-device session",
+      "ok": true,
+      "patientTaps": 0,
+      "caregiverTaps": 1,
+      "scriptMs": 158,
+      "note": "Choose a message below."
+    }
+  ]
+}

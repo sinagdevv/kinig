@@ -1,0 +1,8 @@
+desktop  motion  scroll >17ms 1.3/1.6/1.3 | p95 13.8/13.8/13.8 | busy 13.4% | FCP 676/584/660 | LT 470w198/168w89/252w112 | click 56/72/56 | CLS 0.0003/0.0003/0.0003 | open>17 2.5/1.7/1.3 | heap 4.8
+desktop  still   scroll >17ms 0.5/0.5/0.3 | p95 13.8/13.7/7.3 | busy 7.4% | FCP 708/804/624 | LT 213w82/416w180/160w86 | click 64/64/56 | CLS 0/0/0 | open>17 1/1/0.6 | heap 4.7
+mobile   motion  scroll >17ms 9.4/11.5/9.3 | p95 21.1/28/20.9 | busy 47.6% | FCP 1280/992/1032 | LT 1212w541/1113w388/1280w351 | click 152/184/192 | CLS 0/0/0 | open>17 4.9/10.6/7.9 | heap 4.6
+mobile   still   scroll >17ms 1.6/1.8/0.9 | p95 7.5/7.3/7.2 | busy 31.4% | FCP 848/792/1724 | LT 1019w342/1050w308/1430w525 | click 144/144/144 | CLS 0/0/0 | open>17 4.5/3/2.9 | heap 4.7
+desktop  motion       scroll >17ms 2/1.4/0.6 | p95 13.7/7.4/7.1 | busy 11.1% | FCP 556/648/712 | click 48/72/72 | CLS 0.0003/0.0003/0.0003
+desktop  motiondelay  scroll >17ms 1/0.7/0.2 | p95 7.2/7.3/7.1 | busy 10.8% | FCP 716/560/740 | click 56/56/56 | CLS 0.0003/0.0003/0.0003
+mobile   motion       scroll >17ms 10/10.9/6.7 | p95 20.9/20.9/20.9 | busy 44.8% | FCP 1664/1372/1252 | click 184/176/80 | CLS 0/0/0
+mobile   motiondelay  scroll >17ms 3.9/3.2/1.9 | p95 14/13.9/13.9 | busy 49.0% | FCP 1104/968/628 | click 144/128/88 | CLS 0/0/0

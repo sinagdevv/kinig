@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+/test-results/
+/playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.vercel
+# local tooling state (not part of the project)
+.serena/
+.impeccable/
+# superseded baseline video (V1.1 screenshots and benchmarks are kept)
+evidence/v1.1/recordings/

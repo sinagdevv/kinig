@@ -1,0 +1,7 @@
+Filipino voices visible to the page: none
+Default settings, Speak: "Online na boses lang ang mayroon. Naka-off ito para sa privacy. Ipakita na lang ang teksto, o payagan ang online na boses sa settings."
+Availability panel: Recording ng Kinig para sa wikang ito | 0 / 157 | Boses ng device | Online na boses lang ang mayroon (naka-off para sa privacy)
+Availability after allowing online: Recording ng Kinig para sa wikang ito | 0 / 157 | Boses ng device | Online (pinayagan): Microsoft Blessica Online (Natural) - Filipino (Philippines)
+Online allowed, during Speak: "Inihahanda ang boses…"
+Online allowed, after Speak: "Nabigkas na."
+Audible output and intelligibility: NOT verified (no human listened during this automated run).

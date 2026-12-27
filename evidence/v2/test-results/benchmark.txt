@@ -1,0 +1,14 @@
+┌─────────┬────────────────────────────────────────────┬──────┬─────────────┬───────────────┬──────────┬───────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ task                                       │ ok   │ patientTaps │ caregiverTaps │ scriptMs │ note                                                                              │
+├─────────┼────────────────────────────────────────────┼──────┼─────────────┼───────────────┼──────────┼───────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ '1. Communicate thirst'                    │ true │ 2           │ 0             │ 172      │ 'I am thirsty.'                                                                   │
+│ 1       │ '2. Discomfort in the left shoulder'       │ true │ 4           │ 0             │ 306      │ 'I feel discomfort in my left shoulder.'                                          │
+│ 2       │ '3. Request repositioning'                 │ true │ 2           │ 0             │ 190      │ 'Please help me change position.'                                                 │
+│ 3       │ '4. Confirm a caregiver question'          │ true │ 2           │ 2             │ 355      │ 'Are you comfortable?\nYes\nConfirmed by the patient · 8:31 PM'                   │
+│ 4       │ '5. Correct a misunderstood message'       │ true │ 5           │ 1             │ 921      │ 'I am thirsty. + ADDED My mouth is dry. → Understanding confirmed by the patient' │
+│ 5       │ '6. Change communication mode (to Yes/No)' │ true │ 1           │ 3             │ 288      │ '4 answer tiles'                                                                  │
+│ 6       │ '7. Communicate bilingually'               │ true │ 2           │ 1             │ 244      │ 'May masakit sa akin. / I am in pain.'                                            │
+│ 7       │ '8. Use the board offline'                 │ true │ 2           │ 0             │ 131      │ 'I am thirsty. (offline: true)'                                                   │
+│ 8       │ '9. Clear a shared-device session'         │ true │ 0           │ 2             │ 236      │ 'Choose a message below.'                                                         │
+│ 9       │ '10. Location only (no sensation)'         │ true │ 3           │ 0             │ 271      │ 'This area: left shoulder.'                                                       │
+└─────────┴────────────────────────────────────────────┴──────┴─────────────┴───────────────┴──────────┴───────────────────────────────────────────────────────────────────────────────────┘

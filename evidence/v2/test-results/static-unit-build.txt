@@ -1,0 +1,13 @@
+## typecheck
+PASS
+## lint
+PASS
+## unit
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  20:39:29
+   Duration  1.54s (import 56%, transform 24%, tests 13%, worker 6%)
+
+## build
+✓ Generating static pages using 10 workers (9/9) in 1046ms
+Warning: Failed to find font override values for font `Atkinson Hyperlegible Next`

@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "date": "2026-12-27T12:31:44.060Z",
+    "base": "http://localhost:3200",
+    "viewport": "1024x768",
+    "browser": "Chromium (Playwright)",
+    "kind": "automated script, not human testing"
+  },
+  "results": [
+    {
+      "task": "1. Communicate thirst",
+      "ok": true,
+      "patientTaps": 2,
+      "caregiverTaps": 0,
+      "scriptMs": 172,
+      "note": "I am thirsty."
+    },
+    {
+      "task": "2. Discomfort in the left shoulder",
+      "ok": true,
+      "patientTaps": 4,
+      "caregiverTaps": 0,
+      "scriptMs": 306,
+      "note": "I feel discomfort in my left shoulder."
+    },
+    {
+      "task": "3. Request repositioning",
+      "ok": true,
+      "patientTaps": 2,
+      "caregiverTaps": 0,
+      "scriptMs": 190,
+      "note": "Please help me change position."
+    },
+    {
+      "task": "4. Confirm a caregiver question",
+      "ok": true,
+      "patientTaps": 2,
+      "caregiverTaps": 2,
+      "scriptMs": 355,
+      "note": "Are you comfortable?\nYes\nConfirmed by the patient · 8:31 PM"
+    },
+    {
+      "task": "5. Correct a misunderstood message",
+      "ok": true,
+      "patientTaps": 5,
+      "caregiverTaps": 1,
+      "scriptMs": 921,
+      "note": "I am thirsty. + ADDED My mouth is dry. → Understanding confirmed by the patient"
+    },
+    {
+      "task": "6. Change communication mode (to Yes/No)",
+      "ok": true,
+      "patientTaps": 1,
+      "caregiverTaps": 3,
+      "scriptMs": 288,
+      "note": "4 answer tiles"
+    },
+    {
+      "task": "7. Communicate bilingually",
+      "ok": true,
+      "patientTaps": 2,
+      "caregiverTaps": 1,
+      "scriptMs": 244,
+      "note": "May masakit sa akin. / I am in pain."
+    },
+    {
+      "task": "8. Use the board offline",
+      "ok": true,
+      "patientTaps": 2,
+      "caregiverTaps": 0,
+      "scriptMs": 131,
+      "note": "I am thirsty. (offline: true)"
+    },
+    {
+      "task": "9. Clear a shared-device session",
+      "ok": true,
+      "patientTaps": 0,
+      "caregiverTaps": 2,
+      "scriptMs": 236,
+      "note": "Choose a message below."
+    },
+    {
+      "task": "10. Location only (no sensation)",
+      "ok": true,
+      "patientTaps": 3,
+      "caregiverTaps": 0,
+      "scriptMs": 271,
+      "note": "This area: left shoulder."
+    }
+  ]
+}

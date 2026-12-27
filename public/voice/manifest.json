@@ -1,0 +1,1580 @@
+{
+  "version": "2026-12-27.1",
+  "note": "Exact-text recordings for curated phrases only. status: missing = no audio; needs-review = generated or recorded, awaiting native-speaker review; ready = reviewed.",
+  "voice": {
+    "source": null,
+    "licence": null
+  },
+  "entries": [
+    {
+      "id": "yes",
+      "lang": "fil",
+      "text": "Oo.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "no",
+      "lang": "fil",
+      "text": "Hindi.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "unsure",
+      "lang": "fil",
+      "text": "Hindi ako sigurado.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "wait",
+      "lang": "fil",
+      "text": "Sandali lang. Hindi pa ako tapos.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "pain.hurt",
+      "lang": "fil",
+      "text": "May masakit sa akin.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "pain.uncomfortable",
+      "lang": "fil",
+      "text": "Hindi ako komportable.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "pain.worse",
+      "lang": "fil",
+      "text": "Lumalala ang sakit.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "pain.better",
+      "lang": "fil",
+      "text": "Gumaan na ang sakit.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "pain.breathe",
+      "lang": "fil",
+      "text": "Nahihirapan akong huminga.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "thirst.thirsty",
+      "lang": "fil",
+      "text": "Nauuhaw ako.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "thirst.dry",
+      "lang": "fil",
+      "text": "Tuyo ang bibig ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "thirst.allowed",
+      "lang": "fil",
+      "text": "Puwede na ba akong uminom?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "thirst.hungry",
+      "lang": "fil",
+      "text": "Nagugutom ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "position.change",
+      "lang": "fil",
+      "text": "Pakitulungan akong magpalit ng posisyon.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "position.sit",
+      "lang": "fil",
+      "text": "Gusto kong umupo.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "position.raise",
+      "lang": "fil",
+      "text": "Pakitaas ang ulunan ng kama.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "position.lower",
+      "lang": "fil",
+      "text": "Pakibaba ang ulunan ng kama.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "position.pillow",
+      "lang": "fil",
+      "text": "Pakiayos ang unan ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "care.toilet",
+      "lang": "fil",
+      "text": "Kailangan kong magbanyo.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "care.mouth",
+      "lang": "fil",
+      "text": "Pakilinis ang bibig ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "care.phlegm",
+      "lang": "fil",
+      "text": "May plema sa lalamunan ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "care.cold",
+      "lang": "fil",
+      "text": "Nilalamig ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "care.hot",
+      "lang": "fil",
+      "text": "Naiinitan ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "care.glasses",
+      "lang": "fil",
+      "text": "Kailangan ko ang salamin ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "rest.rest",
+      "lang": "fil",
+      "text": "Gusto kong magpahinga.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "rest.tired",
+      "lang": "fil",
+      "text": "Pagod na ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "rest.cantsleep",
+      "lang": "fil",
+      "text": "Hindi ako makatulog.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "rest.light",
+      "lang": "fil",
+      "text": "Pakipatay ang ilaw.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "rest.quiet",
+      "lang": "fil",
+      "text": "Masyadong maingay.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "feel.scared",
+      "lang": "fil",
+      "text": "Natatakot ako.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "feel.anxious",
+      "lang": "fil",
+      "text": "Nababalisa ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "feel.sad",
+      "lang": "fil",
+      "text": "Nalulungkot ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "feel.family",
+      "lang": "fil",
+      "text": "Gusto kong makausap ang pamilya ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "feel.stay",
+      "lang": "fil",
+      "text": "Samahan mo muna ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "feel.okay",
+      "lang": "fil",
+      "text": "Ayos lang ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "q.ask",
+      "lang": "fil",
+      "text": "May tanong ako.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "q.explain",
+      "lang": "fil",
+      "text": "Pakipaliwanag ulit.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "q.happening",
+      "lang": "fil",
+      "text": "Ano ang nangyayari?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "q.where",
+      "lang": "fil",
+      "text": "Nasaan ako?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "q.tube",
+      "lang": "fil",
+      "text": "Kailan tatanggalin ang tubo?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "q.family",
+      "lang": "fil",
+      "text": "Nasaan ang pamilya ko?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "q.doctor",
+      "lang": "fil",
+      "text": "Puwede ko bang makausap ang doktor?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "q.time",
+      "lang": "fil",
+      "text": "Anong oras na?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "help.need",
+      "lang": "fil",
+      "text": "Kailangan ko ng tulong.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "help.nurse",
+      "lang": "fil",
+      "text": "Pakitawag ang nars.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "help.breathe",
+      "lang": "fil",
+      "text": "Nahihirapan akong huminga.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "help.wait",
+      "lang": "fil",
+      "text": "Sandali lang. Hindi pa ako tapos.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "help.slow",
+      "lang": "fil",
+      "text": "Pakibagalan ang pagsasalita.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.cold",
+      "lang": "fil",
+      "text": "Nilalamig ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.hot",
+      "lang": "fil",
+      "text": "Naiinitan ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.nausea",
+      "lang": "fil",
+      "text": "Nasusuka ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.dizzy",
+      "lang": "fil",
+      "text": "Nahihilo ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.breath",
+      "lang": "fil",
+      "text": "Kinakapos ako ng hininga.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.weak",
+      "lang": "fil",
+      "text": "Nanghihina ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.tired",
+      "lang": "fil",
+      "text": "Pagod ako.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.scared",
+      "lang": "fil",
+      "text": "Natatakot ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.anxious",
+      "lang": "fil",
+      "text": "Nababalisa ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.sad",
+      "lang": "fil",
+      "text": "Nalulungkot ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.lonely",
+      "lang": "fil",
+      "text": "Pakiramdam ko ay nag-iisa ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.confused",
+      "lang": "fil",
+      "text": "Nalilito ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.frustrated",
+      "lang": "fil",
+      "text": "Naiinis ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.calm",
+      "lang": "fil",
+      "text": "Panatag ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.feel.okay",
+      "lang": "fil",
+      "text": "Ayos lang ako.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.need.help",
+      "lang": "fil",
+      "text": "Kailangan ko ng tulong.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.need.position",
+      "lang": "fil",
+      "text": "Kailangan kong magpalit ng posisyon.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.need.toilet",
+      "lang": "fil",
+      "text": "Kailangan kong magbanyo.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.need.mouth",
+      "lang": "fil",
+      "text": "Kailangan kong malinisan ang bibig ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.need.blanket",
+      "lang": "fil",
+      "text": "Kailangan ko ng kumot.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.need.glasses",
+      "lang": "fil",
+      "text": "Kailangan ko ang salamin ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.need.nurse",
+      "lang": "fil",
+      "text": "Kailangan ko ang nars.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.want.sit",
+      "lang": "fil",
+      "text": "Gusto kong umupo.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.want.lie",
+      "lang": "fil",
+      "text": "Gusto kong humiga.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.want.sleep",
+      "lang": "fil",
+      "text": "Gusto kong matulog.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.want.drink",
+      "lang": "fil",
+      "text": "Gusto kong uminom.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.want.family",
+      "lang": "fil",
+      "text": "Gusto kong makita ang pamilya ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.want.doctor",
+      "lang": "fil",
+      "text": "Gusto kong makausap ang doktor.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.want.pray",
+      "lang": "fil",
+      "text": "Gusto kong magdasal.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.want.alone",
+      "lang": "fil",
+      "text": "Gusto kong mapag-isa muna.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "build.want.dark",
+      "lang": "fil",
+      "text": "Gusto kong patayin ang ilaw.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "caregiver.comfortable",
+      "lang": "fil",
+      "text": "Komportable ka ba?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "caregiver.pain",
+      "lang": "fil",
+      "text": "May masakit ba sa iyo?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "caregiver.assist",
+      "lang": "fil",
+      "text": "Gusto mo ba ng tulong?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "caregiver.understand",
+      "lang": "fil",
+      "text": "Naintindihan mo ba?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "caregiver.explain",
+      "lang": "fil",
+      "text": "Gusto mo bang ipaliwanag ko ulit?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "caregiver.position",
+      "lang": "fil",
+      "text": "Gusto mo bang magpalit ng posisyon?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "caregiver.family",
+      "lang": "fil",
+      "text": "Gusto mo bang tawagan namin ang pamilya mo?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "caregiver.rest",
+      "lang": "fil",
+      "text": "Gusto mo na bang magpahinga?",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain",
+      "lang": "fil",
+      "text": "May masakit sa akin.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.head",
+      "lang": "fil",
+      "text": "Masakit ang ulo ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.neck",
+      "lang": "fil",
+      "text": "Masakit ang leeg at lalamunan ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.chest",
+      "lang": "fil",
+      "text": "Masakit ang dibdib ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.abdomen",
+      "lang": "fil",
+      "text": "Masakit ang tiyan ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.pelvis",
+      "lang": "fil",
+      "text": "Masakit ang puson at singit ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.back-head",
+      "lang": "fil",
+      "text": "Masakit ang likod ng ulo ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.back-neck",
+      "lang": "fil",
+      "text": "Masakit ang batok ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.upper-back",
+      "lang": "fil",
+      "text": "Masakit ang itaas na likod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.lower-back",
+      "lang": "fil",
+      "text": "Masakit ang ibabang likod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.buttocks",
+      "lang": "fil",
+      "text": "Masakit ang puwitan ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-shoulder",
+      "lang": "fil",
+      "text": "Masakit ang kaliwang balikat ko.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-shoulder",
+      "lang": "fil",
+      "text": "Masakit ang kanang balikat ko.",
+      "priority": true,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-upper-arm",
+      "lang": "fil",
+      "text": "Masakit ang kaliwang braso ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-upper-arm",
+      "lang": "fil",
+      "text": "Masakit ang kanang braso ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-elbow",
+      "lang": "fil",
+      "text": "Masakit ang kaliwang siko ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-elbow",
+      "lang": "fil",
+      "text": "Masakit ang kanang siko ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-forearm",
+      "lang": "fil",
+      "text": "Masakit ang kaliwang bisig ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-forearm",
+      "lang": "fil",
+      "text": "Masakit ang kanang bisig ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-hand",
+      "lang": "fil",
+      "text": "Masakit ang kaliwang kamay ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-hand",
+      "lang": "fil",
+      "text": "Masakit ang kanang kamay ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-thigh",
+      "lang": "fil",
+      "text": "Masakit ang kaliwang hita ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-thigh",
+      "lang": "fil",
+      "text": "Masakit ang kanang hita ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-knee",
+      "lang": "fil",
+      "text": "Masakit ang kaliwang tuhod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-knee",
+      "lang": "fil",
+      "text": "Masakit ang kanang tuhod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-shin",
+      "lang": "fil",
+      "text": "Masakit ang kaliwang lulod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-shin",
+      "lang": "fil",
+      "text": "Masakit ang kanang lulod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-foot",
+      "lang": "fil",
+      "text": "Masakit ang kaliwang paa ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-foot",
+      "lang": "fil",
+      "text": "Masakit ang kanang paa ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-back-thigh",
+      "lang": "fil",
+      "text": "Masakit ang likod ng kaliwang hita ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-back-thigh",
+      "lang": "fil",
+      "text": "Masakit ang likod ng kanang hita ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-calf",
+      "lang": "fil",
+      "text": "Masakit ang kaliwang binti ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-calf",
+      "lang": "fil",
+      "text": "Masakit ang kanang binti ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.left-heel",
+      "lang": "fil",
+      "text": "Masakit ang kaliwang sakong ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.pain.right-heel",
+      "lang": "fil",
+      "text": "Masakit ang kanang sakong ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort",
+      "lang": "fil",
+      "text": "Hindi ako komportable.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.head",
+      "lang": "fil",
+      "text": "Hindi komportable ang ulo ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.neck",
+      "lang": "fil",
+      "text": "Hindi komportable ang leeg at lalamunan ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.chest",
+      "lang": "fil",
+      "text": "Hindi komportable ang dibdib ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.abdomen",
+      "lang": "fil",
+      "text": "Hindi komportable ang tiyan ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.pelvis",
+      "lang": "fil",
+      "text": "Hindi komportable ang puson at singit ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.back-head",
+      "lang": "fil",
+      "text": "Hindi komportable ang likod ng ulo ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.back-neck",
+      "lang": "fil",
+      "text": "Hindi komportable ang batok ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.upper-back",
+      "lang": "fil",
+      "text": "Hindi komportable ang itaas na likod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.lower-back",
+      "lang": "fil",
+      "text": "Hindi komportable ang ibabang likod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.buttocks",
+      "lang": "fil",
+      "text": "Hindi komportable ang puwitan ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-shoulder",
+      "lang": "fil",
+      "text": "Hindi komportable ang kaliwang balikat ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-shoulder",
+      "lang": "fil",
+      "text": "Hindi komportable ang kanang balikat ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-upper-arm",
+      "lang": "fil",
+      "text": "Hindi komportable ang kaliwang braso ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-upper-arm",
+      "lang": "fil",
+      "text": "Hindi komportable ang kanang braso ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-elbow",
+      "lang": "fil",
+      "text": "Hindi komportable ang kaliwang siko ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-elbow",
+      "lang": "fil",
+      "text": "Hindi komportable ang kanang siko ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-forearm",
+      "lang": "fil",
+      "text": "Hindi komportable ang kaliwang bisig ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-forearm",
+      "lang": "fil",
+      "text": "Hindi komportable ang kanang bisig ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-hand",
+      "lang": "fil",
+      "text": "Hindi komportable ang kaliwang kamay ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-hand",
+      "lang": "fil",
+      "text": "Hindi komportable ang kanang kamay ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-thigh",
+      "lang": "fil",
+      "text": "Hindi komportable ang kaliwang hita ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-thigh",
+      "lang": "fil",
+      "text": "Hindi komportable ang kanang hita ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-knee",
+      "lang": "fil",
+      "text": "Hindi komportable ang kaliwang tuhod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-knee",
+      "lang": "fil",
+      "text": "Hindi komportable ang kanang tuhod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-shin",
+      "lang": "fil",
+      "text": "Hindi komportable ang kaliwang lulod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-shin",
+      "lang": "fil",
+      "text": "Hindi komportable ang kanang lulod ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-foot",
+      "lang": "fil",
+      "text": "Hindi komportable ang kaliwang paa ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-foot",
+      "lang": "fil",
+      "text": "Hindi komportable ang kanang paa ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-back-thigh",
+      "lang": "fil",
+      "text": "Hindi komportable ang likod ng kaliwang hita ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-back-thigh",
+      "lang": "fil",
+      "text": "Hindi komportable ang likod ng kanang hita ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-calf",
+      "lang": "fil",
+      "text": "Hindi komportable ang kaliwang binti ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-calf",
+      "lang": "fil",
+      "text": "Hindi komportable ang kanang binti ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.left-heel",
+      "lang": "fil",
+      "text": "Hindi komportable ang kaliwang sakong ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    },
+    {
+      "id": "body.discomfort.right-heel",
+      "lang": "fil",
+      "text": "Hindi komportable ang kanang sakong ko.",
+      "priority": false,
+      "src": null,
+      "status": "missing",
+      "provenance": null,
+      "review": "pending native-speaker and clinical review"
+    }
+  ]
+}

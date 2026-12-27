@@ -1,0 +1,11 @@
+## typecheck
+PASS
+## lint
+PASS
+## unit
+
+ Test Files  3 passed (3)
+      Tests  30 passed (30)
+   Start at  19:36:49
+   Duration  1.55s (import 59%, transform 24%, tests 12%, worker 5%)
+

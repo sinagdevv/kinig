@@ -1,0 +1,209 @@
+{
+  "label": "final-still-2",
+  "profile": "desktop",
+  "browser": "159.0.4402.78",
+  "date": "2026-12-27T13:50:14.160Z",
+  "fcp": 804,
+  "lcp": 804,
+  "cls": 0,
+  "longTasks": {
+    "count": 4,
+    "totalMs": 416,
+    "worst": 180
+  },
+  "openingFrames": {
+    "frames": 619,
+    "median": 6.9,
+    "p95": 7.2,
+    "p99": 14,
+    "over17": 1,
+    "over33": 0.6
+  },
+  "scrollFrames": {
+    "frames": 577,
+    "median": 7,
+    "p95": 13.7,
+    "p99": 14,
+    "over17": 0.5,
+    "over33": 0.3
+  },
+  "scrollCpu": {
+    "wallSeconds": 4.29,
+    "taskSeconds": 0.44,
+    "scriptSeconds": 0.029,
+    "layoutSeconds": 0,
+    "styleSeconds": 0,
+    "mainThreadBusyPct": 10.1
+  },
+  "jsHeapMB": 4.7,
+  "slowEvents": [
+    [
+      "pointerover",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "pointerenter",
+      64
+    ],
+    [
+      "mouseover",
+      64
+    ],
+    [
+      "pointerdown",
+      64
+    ],
+    [
+      "mousedown",
+      64
+    ],
+    [
+      "pointerup",
+      64
+    ],
+    [
+      "mouseup",
+      64
+    ],
+    [
+      "click",
+      64
+    ],
+    [
+      "pointerout",
+      32
+    ],
+    [
+      "pointerleave",
+      32
+    ],
+    [
+      "pointerleave",
+      32
+    ],
+    [
+      "pointerleave",
+      32
+    ],
+    [
+      "pointerleave",
+      32
+    ],
+    [
+      "pointerleave",
+      32
+    ],
+    [
+      "pointerleave",
+      32
+    ],
+    [
+      "pointerleave",
+      32
+    ],
+    [
+      "pointerleave",
+      32
+    ],
+    [
+      "pointerover",
+      32
+    ],
+    [
+      "pointerenter",
+      32
+    ],
+    [
+      "pointerenter",
+      32
+    ],
+    [
+      "pointerenter",
+      32
+    ],
+    [
+      "pointerenter",
+      32
+    ],
+    [
+      "pointerenter",
+      32
+    ],
+    [
+      "mouseout",
+      32
+    ],
+    [
+      "mouseover",
+      32
+    ],
+    [
+      "pointerdown",
+      32
+    ],
+    [
+      "mousedown",
+      32
+    ],
+    [
+      "pointerup",
+      32
+    ],
+    [
+      "mouseup",
+      32
+    ],
+    [
+      "click",
+      32
+    ]
+  ]
+}
