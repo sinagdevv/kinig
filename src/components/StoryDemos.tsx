@@ -14,7 +14,7 @@ const PAIN_LEFT_SHOULDER = { text: bodyMessage({ regions: ["left-shoulder"], sen
 
 export function HeroDemo() {
   return (
-    <KinigProvider isolated initialPrefs={{ lang: "fil", bilingual: true }} initialMessage={PAIN_LEFT_SHOULDER}>
+    <KinigProvider isolated initialPrefs={{ lang: "en", bilingual: false }} initialMessage={PAIN_LEFT_SHOULDER}>
       <div className="preview">
         <MessagePanel />
         <div className="preview-board"><QuickRow /></div>
@@ -57,9 +57,8 @@ export function LoopDemo() {
           <span className="loop-demo-who"><Pictogram name="patient" size={40} /> Patient expressed</span>
           {expressed ? (
             <>
-              <p className="loop-demo-big" lang="fil">Masakit ang kaliwang balikat ko.</p>
-              <p className="loop-demo-sub">I feel pain in my left shoulder.</p>
-              {added && <p className="loop-demo-added"><span className="tag">Added</span> Kaliwa, hindi kanan. <span className="loop-demo-sub">Left, not right.</span></p>}
+              <p className="loop-demo-big">I feel pain in my left shoulder.</p>
+              {added && <p className="loop-demo-added"><span className="tag">Added</span> Left, not right.</p>}
             </>
           ) : <p className="loop-demo-sub">Not yet</p>}
         </li>

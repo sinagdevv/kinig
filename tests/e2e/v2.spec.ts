@@ -91,7 +91,7 @@ test.describe("landing demonstrations are isolated", () => {
     await demo.getByRole("button", { name: /left shoulder/ }).click();
     await demo.getByRole("button", { name: "Patient: Yes" }).click();
     await expect(demo.locator(".loop-demo-status")).toHaveText("Understanding confirmed by the patient");
-    await expect(demo).toContainText("Masakit ang kaliwang balikat ko.");
+    await expect(demo).toContainText("I feel pain in my left shoulder.");
   });
 });
 

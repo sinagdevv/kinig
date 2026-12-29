@@ -139,7 +139,7 @@ Node.js 22.6+. No API keys or environment variables are needed.
 
 ## Roadmap
 
-1. Record or license the 157 Filipino voice clips, reviewed by native speakers.
+1. Filipino voice playback (proposed future enhancement): record or license the 157 Filipino voice clips, reviewed by native speakers.
 2. Review the content with Filipino-speaking nurses, a speech-language pathologist and native speakers.
 3. Test pictogram comprehension (ISO 9186-1 method).
 4. Run accessibility testing with switch, screen-reader and low-vision users.

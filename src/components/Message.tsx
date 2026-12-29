@@ -17,7 +17,8 @@ export function MessagePanel({ loopEnabled = true }: { loopEnabled?: boolean }) 
   const { message, loop, setLoop, t, lang, speech, speakNow, stopSpeech, clearMessage, prefs, speakState } = useKinig();
   const state = speakState(lang);
   const can = state === null ? null : state === "yes";
-  const canOther = speakState(other(lang)) === "yes";
+  // Filipino voice playback is a proposed future enhancement; only English playback is offered.
+  const canOther = other(lang) === "en" && speakState("en") === "yes";
   const actions = useRef<HTMLDivElement>(null);
   const hadLoop = useRef(false);
   // When a check closes, return keyboard focus to the main message action.
